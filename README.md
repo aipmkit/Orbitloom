@@ -6,7 +6,7 @@
 
 A local-first planner that connects Markdown journals, calendars and project boards.
 
-[快速开始](#start) · [日记联动](#diary) · [使用手册](docs/guide.md) · [开发与维护](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+[快速开始](#start) · [主题画廊](#themes) · [日记联动](#diary) · [使用手册](docs/guide.md) · [开发与维护](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
 </div>
 
@@ -28,6 +28,50 @@ Orbitloom 是一套运行在个人电脑上的中文工作台。**不接 AI 也�
 | 找到常用文字 | 高频剪贴 | 保存重复使用的片段，取用时直接复制 |
 
 ![曜石金主题，展开一个虚构需求查看四阶段任务](docs/project.png)
+
+<a id="themes"></a>
+## 主题画廊 · 让同一份日程换一种光线
+
+**5 套亮色 · 3 套暗色 · 1 种随系统模式**　下面是同一份「今日任务」的八种外观。点图可放大，看看任务标题、完成标记和侧栏选中状态在不同底色上是否合眼。
+
+<table>
+<tr>
+<td width="50%"><a href="docs/themes/sky.png"><img src="docs/themes/sky.png" alt="晴空主题下的今日任务"></a><br><strong>晴空</strong> · 浅蓝底，深蓝选中态，白天排日程</td>
+<td width="50%"><a href="docs/themes/gold.png"><img src="docs/themes/gold.png" alt="曜石金主题下的今日任务"></a><br><strong>曜石金</strong> · 炭黑底，暖金按钮，突出当前操作</td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/themes/jade.png"><img src="docs/themes/jade.png" alt="松石主题下的今日任务"></a><br><strong>松石</strong> · 薄荷绿底，深绿文字，查看日常清单</td>
+<td width="50%"><a href="docs/themes/forest.png"><img src="docs/themes/forest.png" alt="深林主题下的今日任务"></a><br><strong>深林</strong> · 深青底，薄荷绿高亮，晚间复盘</td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/themes/iris.png"><img src="docs/themes/iris.png" alt="暮紫主题下的今日任务"></a><br><strong>暮紫</strong> · 淡紫底，紫色导航，整理灵感与计划</td>
+<td width="50%"><a href="docs/themes/midnight.png"><img src="docs/themes/midnight.png" alt="午夜蓝主题下的今日任务"></a><br><strong>午夜蓝</strong> · 藏蓝底，冰蓝高亮，夜间查看进度</td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/themes/coral.png"><img src="docs/themes/coral.png" alt="云霞主题下的今日任务"></a><br><strong>云霞</strong> · 暖白底，珊瑚红点缀，安排周末</td>
+<td width="50%"><a href="docs/themes/ink.png"><img src="docs/themes/ink.png" alt="纸墨主题下的今日任务"></a><br><strong>纸墨</strong> · 米白底，石墨色文字，阅读长清单</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="44%"><a href="docs/themes/picker.png"><img src="docs/themes/picker.png" alt="设置里的九宫格主题选择器，当前选中晴空"></a></td>
+<td width="56%">
+
+**从左下角「设置 → 外观与主题」开始**
+
+点一下预览卡，风景、导航、按钮和任务卡片一起换色。勾选标记显示当前选择。选择「随系统」，界面会跟随设备的明暗模式切换。
+
+**还有 5 个独立的显示选项**
+
+- 长清单想少滚几屏，打开「紧凑排列」，关闭「今日风景」。
+- 文字偏小，打开「大号文字」。想少些干扰，可关闭「界面动效」和「显示数量」。
+
+偏好保存在当前浏览器，切换外观不会改变任务和日程。
+
+</td>
+</tr>
+</table>
 
 <a id="start"></a>
 ## 快速开始
@@ -77,7 +121,7 @@ sh start.sh
 
 - **AI 与 CLI**　右侧默认本地速记。想让 Codex 或 MausBot 查看今天的任务，可以让它执行 `./target/release/zhixu-cli today`。智能对话需单独启用，草稿确认后才保存。
 - **资金管理**　可独立部署 [ezBookkeeping](https://github.com/mayswind/ezbookkeeping)。购物完成默认只记在本机，自动记账需要自行配置可信适配器。详见[接入边界](docs/guide.md#connections)。
-- **外观**　晴空、曜石金、松石、深林、暮紫、云霞、午夜蓝、纸墨，以及跟随系统。按 `⌘ K` 快速查找，按 `⌘ ,` 调整字号、密度和动效。
+- **快捷键**　按 `⌘ K` 快速查找，按 `⌘ ,` 调整字号、密度和动效。
 
 ## 项目维护与致谢
 
