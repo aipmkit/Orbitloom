@@ -1,0 +1,483 @@
+/* Page surfaces and accessible semantic colours */
+body[data-skin] {
+  --sky: #88c9b5;
+  --haze: #ecfaf3;
+  --sun: #fff1be;
+  --green: #08604b;
+  --quiet: #465e56;
+  --accent: var(--green);
+  --sel: var(--glow);
+  --a: color-mix(in srgb, var(--green) 8%, var(--panel));
+  --b: color-mix(in srgb, var(--green) 12%, var(--panel));
+  --c: var(--glow);
+  --d: color-mix(in srgb, var(--green) 15%, var(--panel));
+  --e: var(--soft);
+  --f: var(--wash);
+  --mint: var(--green);
+  --lift: 0 2px 4px #17274306, 0 10px 24px #17274306;
+  --glow: color-mix(in srgb, var(--green) 11%, var(--panel));
+  --on: #fff;
+  --line: color-mix(in srgb, var(--text) 12%, transparent);
+  --soft: color-mix(in srgb, var(--text) 6%, var(--panel));
+  --wash: color-mix(in srgb, var(--green) 5%, var(--bg));
+  --depth: var(--lift);
+  background:
+    radial-gradient(ellipse 100% 48% at 68% 0, var(--wash), transparent),
+    var(--bg);
+  transition:
+    background-color 0.25s,
+    color 0.18s;
+}
+body.dark[data-skin] {
+  --green: #93e3c6;
+  --quiet: #bed1c9;
+  --sky: #326859;
+  --haze: #182f2a;
+  --sun: #f5eec2;
+  --on: #11231c;
+  --lift: 0 3px 15px #0002;
+}
+body[data-skin="3"] {
+  --bg: #f6f9fe;
+  --side: #edf4ff;
+  --green: #2458bc;
+  --text: #162a49;
+  --quiet: #4b607d;
+  --sky: #94c8ff;
+  --haze: #f5faff;
+  --sun: #fffbdf;
+}
+body[data-skin="5"] {
+  --bg: #faf9ff;
+  --side: #f1eefe;
+  --green: #6541af;
+  --text: #261f43;
+  --quiet: #5b5576;
+  --sky: #c3acf9;
+  --haze: #fdf2ff;
+  --sun: #ffe4b4;
+}
+body[data-skin="6"] {
+  --bg: #fffbfa;
+  --side: #fff0e9;
+  --green: #a74136;
+  --text: #392326;
+  --quiet: #735351;
+  --sky: #ffb89e;
+  --haze: #fff9e8;
+  --sun: #fff9ce;
+}
+body[data-skin="8"] {
+  --bg: #faf9f6;
+  --side: #f1efe9;
+  --green: #433f37;
+  --text: #22211e;
+  --quiet: #625f55;
+  --sky: #c9c4b8;
+  --haze: #faf8f0;
+  --sun: #fffef3;
+}
+body.dark[data-skin="4"] {
+  --bg: #111113;
+  --side: #19191b;
+  --panel: #212123;
+  --text: #faf6ef;
+  --quiet: #ccc4b8;
+  --green: #f3ce88;
+  --on: #291d0c;
+  --sky: #74552d;
+  --haze: #231e1a;
+  --sun: #ffe3a1;
+}
+body.dark[data-skin="7"] {
+  --bg: #0e1423;
+  --side: #121d32;
+  --panel: #1a2740;
+  --text: #f4f8ff;
+  --quiet: #bdcbe4;
+  --green: #a4c4ff;
+  --on: #101c34;
+  --sky: #344c90;
+  --haze: #15233f;
+  --sun: #e3f3ff;
+}
+body[data-skin] .scheduleRow {
+  --panel: inherit;
+  --grid: var(--line);
+  --sage: var(--quiet);
+  --band: var(--soft);
+  --card: var(--glow);
+  --paper: var(--side);
+  color: var(--text);
+}
+body[data-skin] :is(.primary, .logo, .spark, .sendAI) {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--green) 94%, white),
+    var(--green)
+  );
+  color: var(--on);
+  box-shadow:
+    inset 0 1px #ffffff30,
+    0 3px 9px color-mix(in srgb, var(--green) 18%, transparent);
+}
+body[data-skin] .brand .logo {
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--green) 75%, white), var(--green) 52%, color-mix(in srgb,var(--green) 77%,black));
+  box-shadow: inset 0 1px 1px #ffffff55, inset 0 -1px 2px #0002, 0 4px 10px color-mix(in srgb,var(--green) 21%,transparent);
+}
+.logo .nova { transform-origin: 31px 20px; transition: transform .55s ease; }
+.brand:hover .nova { transform: rotate(180deg); }
+body[data-skin] .brand b { font-weight: 750; letter-spacing: .055em; }
+body[data-skin] .aiRail {
+  background: linear-gradient(165deg, var(--wash), var(--panel) 42%);
+  box-shadow: var(--lift);
+}
+body[data-skin] .aiInput:focus-within,
+body[data-skin] :is(input, textarea, select):focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 12%, transparent);
+}
+body[data-skin] :focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+body[data-skin] input::placeholder,
+body[data-skin] textarea::placeholder {
+  color: var(--quiet);
+  opacity: 0.94;
+}
+body[data-skin] input[type="checkbox"] {
+  accent-color: var(--green);
+}
+body[data-skin] aside {
+  background: color-mix(in srgb, var(--side) 68%, var(--panel));
+  width: 196px;
+  border-color: var(--line);
+}
+body[data-skin] nav button {
+  border-radius: 11px;
+  min-height: 40px;
+  margin: 3px 0;
+  gap: 12px;
+}
+body[data-skin] nav button.sub {
+  min-height: 31px;
+  margin: 0;
+}
+body[data-skin] nav button.on {
+  color: var(--green);
+  background: var(--glow);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 9%, transparent);
+  font-weight: 650;
+}
+body[data-skin] nav button.on svg {
+  fill: color-mix(in srgb, currentColor 24%, transparent);
+  stroke-width: 2.1;
+  animation: pop 0.34s both;
+}
+body[data-skin] nav button.on b {
+  background: var(--green);
+  color: var(--on);
+}
+body[data-skin] nav button b {
+  min-width: 21px;
+  line-height: 18px;
+  text-align: center;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--quiet);
+}
+body[data-skin] nav button:not(.on):hover,
+body[data-skin] .studioOpen:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+body[data-skin] nav small {
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+body[data-skin] .seg .on {
+  background: var(--panel);
+  color: var(--green);
+  font-weight: 650;
+  box-shadow: 0 1px 5px #0001;
+}
+body[data-skin] footer {
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  gap: 1px;
+}
+footer .studioOpen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 13px;
+  min-height: 38px;
+  padding: 6px;
+  color: var(--text);
+}
+.studioOpen i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.studioOpen:hover svg {
+  transform: rotate(40deg);
+}
+body[data-skin] main {
+  padding: 24px clamp(16px, 2vw, 32px);
+}
+body[data-skin] header h1 {
+  letter-spacing: -0.5px;
+  font-size: 24px;
+}
+body[data-skin] .lanes .bucket {
+  --tint: color-mix(in srgb, var(--ink) 82%, var(--text));
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--tone) 68%, var(--panel)),
+    color-mix(in srgb, var(--tone) 28%, var(--bg))
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 12%, transparent);
+  border-radius: 17px;
+  padding: 12px;
+  animation: lift 0.32s backwards;
+}
+body.dark[data-skin] .lanes .bucket {
+  --tint: color-mix(in srgb, var(--ink) 25%, white);
+}
+body[data-skin] .lanes .bucket {
+  --ink: var(--green) !important;
+  --tint: color-mix(in srgb, var(--green) 84%, var(--text));
+}
+body[data-skin] #buy {
+  background: linear-gradient(105deg, var(--glow),var(--panel) 76%);
+  border: 1px solid color-mix(in srgb, var(--green) 18%, var(--panel));
+  border-radius: 14px;
+  transition: border-color .18s, box-shadow .18s;
+}
+body[data-skin] #buy:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+body[data-skin] #buy input:focus { outline: none; box-shadow: none; }
+body[data-skin] #buy select { background-color: var(--panel); }
+body[data-skin] :is(.scheduleRow .block, .block.life, .block.shop) { border-left-color: var(--green); }
+
+body[data-skin] .lanes .bucket:nth-child(2) {
+  animation-delay: 0.035s;
+}
+body[data-skin] .lanes .bucket:nth-child(3) {
+  animation-delay: 0.07s;
+}
+body[data-skin] .lanes .bucket:nth-child(4) {
+  animation-delay: 0.1s;
+}
+body[data-skin] .bucket .cap {
+  font-size: 14px;
+  padding: 14px 3px 12px;
+  color: var(--tint);
+  border-color: var(--line);
+}
+body[data-skin] .cap .count {
+  background: var(--panel);
+  color: var(--text);
+}
+body[data-skin] .bucket .entry .task {
+  background: color-mix(in srgb, var(--panel) 91%, var(--tone));
+  border: 1px solid var(--line);
+  padding: 13px 10px;
+  border-radius: 13px;
+  box-shadow:
+    0 2px 4px #16241504,
+    0 4px 14px #16241503;
+  transition:
+    transform 0.2s,
+    background 0.22s,
+    box-shadow 0.22s;
+}
+body[data-skin] .bucket .entry .task:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px #12244212;
+  border-color: color-mix(in srgb, var(--tint) 35%, transparent);
+}
+body[data-skin] .bucket .entry .task.isDone {
+  background: color-mix(in srgb, var(--panel) 54%, var(--tone));
+  box-shadow: none;
+}
+body[data-skin] .bucket .task.isDone .strike {
+  color: color-mix(in srgb, var(--text) 76%, var(--tint));
+}
+body[data-skin] .bucket .task.isDone .tick {
+  animation: pop 0.36s;
+}
+body[data-skin] .bucket .ghost {
+  color: var(--tint);
+  border-color: color-mix(in srgb, var(--tint) 31%, transparent);
+  min-height: 34px;
+}
+body[data-skin] .bucket .ghost:hover {
+  background: var(--panel);
+}
+body[data-skin] .task small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+body[data-skin] .bookFlag {
+  font-weight: 600;
+  color: var(--green);
+}
+.bookRibbon {
+  margin-bottom: 10px;
+  background: var(--glow);
+  padding: 10px 14px;
+  color: var(--green);
+}
+.horizon {
+  position: relative;
+  border-radius: 19px;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 20px;
+  min-height: 136px;
+  display: flex;
+  align-items: center;
+  animation: lift 0.32s;
+}
+.horizon .scape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  color: var(--green);
+  stroke-width: 1;
+}
+.horizonInfo {
+  padding: 24px 28px;
+  color: var(--text);
+  background: linear-gradient(90deg, var(--side), transparent);
+}
+.horizonInfo strong {
+  font-size: 21px;
+  letter-spacing: 0.3px;
+}
+.horizonInfo .row {
+  margin: 12px 0;
+  font-size: 13px;
+  gap: 10px;
+}
+.horizonInfo .row i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.meter {
+  background: var(--line);
+  height: 5px;
+  border-radius: 4px;
+  width: 184px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  border-radius: inherit;
+  transition: width 0.45s;
+}
+.birds {
+  animation: glide 9s ease-in-out infinite alternate;
+}
+@keyframes glide {
+  to {
+    transform: translate(-20px, 5px);
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+  }
+  55% {
+    transform: scale(1.13);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+body[data-skin] button,
+body[data-skin] button svg {
+  transition:
+    background-color 0.17s,
+    box-shadow 0.18s,
+    transform 0.2s,
+    color 0.16s;
+}
+body[data-skin] button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+body[data-skin] :is(.req, .aiRail, .scheduleRow, dialog[open]) {
+  animation: lift 0.21s;
+}
+body[data-skin] button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+body[data-badges="false"] nav button b {
+  display: none;
+}
+body[data-large="true"] :is(nav button, .task strong, .cap) {
+  font-size: 16px !important;
+}
+body[data-compact="true"] .bucket .entry .task {
+  padding-block: 7px;
+  margin-block: 4px;
+}
+body[data-compact="true"] nav button {
+  min-height: 32px;
+  padding-block: 6px;
+}
+body[data-compact="true"] .horizon {
+  min-height: 104px;
+}
+body[data-compact="true"] .horizonInfo {
+  padding-block: 12px;
+}
+body[data-motion="false"] *,
+body[data-motion="false"] *::before,
+body[data-motion="false"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

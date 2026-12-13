@@ -1,0 +1,670 @@
+#app {
+  display: contents;
+}
+nav {
+  overflow: auto;
+  flex: 1;
+}
+header {
+  flex: none;
+  flex-wrap: wrap;
+}
+main > * {
+  flex-shrink: 0;
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+button:focus-visible {
+  outline: 2px solid var(--green);
+}
+.intro {
+  margin: 0 0 20px;
+  flex-wrap: wrap;
+  color: var(--quiet);
+}
+progress {
+  accent-color: var(--green);
+  height: 7px;
+  width: 135px;
+}
+.lanes,
+.req .lanes {
+  grid-template-columns: repeat(var(--cols), minmax(222px, 1fr));
+  overflow: auto;
+  align-items: stretch;
+  flex: none;
+}
+.bucket {
+  min-height: 200px;
+  overflow: visible;
+}
+.entry .task {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.entry {
+  gap: 3px;
+}
+.entry + .entry {
+  margin-top: -5px;
+}
+.task .row {
+  gap: 6px;
+}
+.task button {
+  padding: 3px;
+  color: var(--quiet);
+}
+.task .detail {
+  display: grid;
+  gap: 3px;
+  padding-left: 26px;
+  color: var(--quiet);
+}
+.detail:not(:empty) {
+  margin-top: 7px;
+}
+.actual {
+  color: var(--green);
+}
+.late {
+  color: #c35b35;
+}
+.done {
+  margin: 22px 0 10px;
+}
+.req .done {
+  margin: 8px 14px;
+}
+.done h3 {
+  font-size: 13px;
+  color: var(--quiet);
+}
+.done .task {
+  padding: 7px 10px;
+}
+.done .task .row {
+  flex: 1;
+}
+.blank {
+  text-align: center;
+  color: var(--quiet);
+  margin: 12vh auto;
+}
+.blank svg {
+  height: 30px;
+  width: 30px;
+  color: var(--green);
+}
+.ghost {
+  border: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  text-align: center;
+}
+#buy {
+  margin-bottom: 14px;
+}
+.clips,
+.calendarlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  user-select: text;
+}
+.form {
+  max-height: 80vh;
+  overflow: auto;
+}
+.form input,
+.form textarea,
+.form select,
+.form .row input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.form label {
+  margin-top: 10px;
+}
+summary {
+  cursor: pointer;
+  color: var(--quiet);
+  margin: 12px 0;
+}
+.planner {
+  min-height: 350px;
+  flex: 1;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.week {
+  min-width: 850px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.weekrow {
+  display: grid;
+  grid-template-columns: 52px repeat(var(--days), minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  scrollbar-gutter: stable;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.weekrow > * {
+  border-left: 1px solid var(--line);
+  min-width: 0;
+}
+.weekrow > button {
+  height: 38px;
+  font-weight: 600;
+  border-radius: 0;
+}
+.weekrow > small {
+  padding: 10px 6px;
+}
+.full {
+  max-height: 140px;
+}
+.full button {
+  color: var(--quiet);
+  width: 100%;
+}
+.timing {
+  overflow: auto;
+  flex: 1;
+}
+.track {
+  position: relative;
+  cursor: crosshair;
+  height: 1728px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--line) 0 1px,
+    transparent 1px 72px
+  );
+}
+.hours small {
+  display: block;
+  height: 72px;
+  padding: 2px 6px;
+}
+.isToday {
+  background-color: color-mix(in srgb, var(--c) 52%, transparent);
+  color: var(--green);
+}
+.calitem {
+  cursor: pointer;
+  background: var(--d);
+  padding: 3px 5px;
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 15px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--panel);
+}
+.block {
+  position: absolute;
+  padding: 1px 4px;
+  border-left: 3px solid #8096b9;
+}
+.block.life {
+  background: var(--c);
+  border-left-color: #63ac91;
+}
+.block.shop {
+  background: var(--a);
+  border-left-color: #d39155;
+}
+.calitem input {
+  float: right;
+  width: 14px;
+  height: 14px;
+  margin: 0 1px;
+  cursor: pointer;
+  accent-color: var(--green);
+}
+.calstart {
+  float: right;
+  padding: 0 4px;
+}
+.finished {
+  background: var(--soft);
+  color: var(--quiet);
+}
+.finished b {
+  text-decoration: line-through;
+}
+.monthgrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(100px, 1fr));
+  gap: 2px;
+}
+.monthgrid > strong {
+  text-align: center;
+  padding: 7px;
+}
+.monthgrid section {
+  min-height: 100px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+@media (max-width: 900px) {
+  main {
+    padding: 12px;
+  }
+  .lanes,
+  .req .lanes {
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  }
+  .rhead {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 620px) {
+  aside {
+    width: 56px;
+    padding: 6px;
+  }
+  aside
+    :is(
+      nav small,
+      nav b,
+      .brand b,
+      .brand button,
+      nav span.grow,
+      nav .sub,
+      footer .seg
+    ) {
+    display: none;
+  }
+  nav button {
+    justify-content: center;
+  }
+  .brand {
+    padding: 6px;
+  }
+  header input#search {
+    width: 110px;
+  }
+  .form label {
+    grid-template-columns: 67px minmax(0, 1fr);
+  }
+}
+.lanes.purchases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(188px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.purchases .bucket {
+  min-height: clamp(220px, 34vh, 400px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.purchases .task .detail {
+  overflow-wrap: anywhere;
+}
+.task button.cancel-start {
+  padding: 3px 0;
+  justify-self: start;
+  color: var(--green);
+  font-size: 12px;
+}
+.clips {
+  grid-template-columns: repeat(auto-fill, minmax(min(345px, 100%), 1fr));
+}
+.clips .box {
+  min-width: 0;
+  padding: 15px;
+  border-radius: 12px;
+}
+.clips strong {
+  overflow-wrap: anywhere;
+}
+.clips .row {
+  gap: 3px;
+}
+.clips button {
+  font-size: 12px;
+  padding: 6px;
+}
+.clips pre {
+  cursor: copy;
+  max-height: 140px;
+  overflow: auto;
+  line-height: 1.65;
+  color: var(--quiet);
+  margin-bottom: 0;
+}
+.clips .pinned {
+  border-color: var(--green);
+}
+.clips .btn {
+  color: var(--green);
+  background: var(--c);
+}
+.scheduleRow {
+  display: flex;
+  min-height: 380px;
+  flex: 1;
+  gap: 12px;
+  --grid: #d7e2d0;
+  --sage: #6a805f;
+  --band: #f3f6f1;
+  --card: #eff3ea;
+  --paper: #f8faf7;
+}
+.dark .scheduleRow {
+  --grid: #34493d;
+  --sage: #a6bda6;
+  --band: #1d2d27;
+  --card: #2b4237;
+  --paper: #202d27;
+  --panel: #19251f;
+}
+.calbar {
+  margin-bottom: 9px;
+}
+.timelineTools {
+  margin-bottom: 14px;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.timelineTools button {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.nowButton {
+  color: var(--green);
+}
+.scheduleRow .planner {
+  border-color: var(--grid);
+  position: relative;
+}
+.scheduleRow .weekrow {
+  border-color: var(--grid);
+  grid-template-columns: 58px repeat(var(--days), minmax(0, 1fr));
+}
+.weekrow > * {
+  border-color: var(--grid);
+}
+.weekrow:first-child,
+.hours,
+.full {
+  background: var(--band);
+  color: var(--sage);
+}
+.weekrow button {
+  color: var(--sage);
+}
+.weekrow button.isToday {
+  color: var(--green);
+  background: var(--c);
+}
+.track,
+.hours {
+  position: relative;
+  height: calc(24 * var(--hour));
+}
+.track {
+  background:
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0/100%
+      var(--hour),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0/100%
+      calc(var(--hour) / 2);
+}
+.hours small {
+  height: var(--hour);
+  font-size: 10px;
+  text-align: right;
+  color: var(--sage);
+  padding: 3px 7px;
+}
+.rest {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  border-block: 1px dashed var(--grid);
+  background: color-mix(in srgb, var(--band) 76%, transparent);
+  padding-top: 5px;
+  color: var(--sage);
+  font-size: 10px;
+}
+.timeBadge,
+.timeLine {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+}
+.timeBadge {
+  right: 9px;
+  color: white;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--panel);
+  background: #d95b4b;
+  padding: 3px 5px;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 650;
+}
+.timeLine {
+  left: -1px;
+  right: 0;
+  background: #e98a79aa;
+  height: 1px;
+}
+.timeLine.current {
+  height: 2px;
+  background: #db5949;
+}
+.timeLine.current:before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: inherit;
+  top: -2.5px;
+  left: -3px;
+}
+.scheduleRow .calitem {
+  background: var(--card);
+  color: var(--text);
+  border-left: 3px solid var(--sage);
+  line-height: 1.45;
+}
+.scheduleRow .block {
+  padding: 3px 5px;
+  container-type: size;
+}
+.scheduleRow .block.life {
+  border-color: var(--green);
+  background: var(--c);
+}
+.scheduleRow .block.shop {
+  border-color: #ac8962;
+  background: var(--a);
+}
+.scheduleRow .finished,
+.scheduleRow .strike {
+  background: var(--paper);
+  color: var(--sage);
+  border-left-color: var(--grid);
+  text-decoration: none;
+}
+.finished b {
+  text-decoration: none;
+  font-weight: 500;
+}
+.scheduleRow .block:hover {
+  box-shadow: inset 0 0 0 1px var(--green);
+  z-index: 5;
+}
+.slotClock {
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.slotFoot {
+  position: absolute;
+  bottom: 3px;
+  left: 5px;
+  right: 5px;
+  display: flex;
+  gap: 5px;
+  background: inherit;
+  font-size: 10px;
+  color: var(--sage);
+}
+.slotFoot .grow,
+.notes {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.notes {
+  margin-top: 5px;
+  color: var(--sage);
+  font-size: 10px;
+}
+.block em {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-style: normal;
+  padding: 0 2px;
+  font-size: 9px;
+  margin-right: 4px;
+}
+.block input,
+.block .calstart,
+.full .calitem button {
+  opacity: 0;
+}
+.block:is(:hover, :focus-within) :is(input, .calstart),
+.full .calitem:is(:hover, :focus-within) button {
+  opacity: 1;
+}
+.full .calitem button {
+  font-size: 10px;
+  float: right;
+  padding: 0 2px;
+  width: auto;
+}
+.full .calitem {
+  padding: 3px 6px;
+}
+.full > div > button {
+  padding: 3px;
+}
+.calstart,
+.undoStart {
+  color: var(--green);
+  padding: 0 3px;
+  background: var(--panel);
+  font-size: 10px;
+  position: absolute;
+  right: 23px;
+  top: 2px;
+}
+.handle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.handle:hover {
+  background: var(--green);
+}
+.pool {
+  width: 230px;
+  overflow: auto;
+  min-height: 0;
+  max-height: calc(100vh - 200px);
+  padding: 0 8px;
+}
+@container (height < 29px) {
+  .block b {
+    display: block;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    line-height: 13px;
+  }
+}
+@media (hover: none) {
+  .block input,
+  .block .calstart,
+  .full .calitem button {
+    opacity: 1;
+  }
+}
+.records .line {
+  padding: 14px;
+  flex-wrap: wrap;
+}
+.records .line b {
+  width: 74px;
+  color: var(--green);
+}
+.records p {
+  color: var(--quiet);
+  white-space: pre-wrap;
+  margin: 6px 0 0;
+}
+header a.btn {
+  color: var(--green);
+  text-decoration: none;
+}
+iframe {
+  height: calc(100vh - 108px);
+  flex: 1;
+  min-height: 420px;
+  color-scheme: light;
+}
+.dark iframe {
+  color-scheme: dark;
+}
+.hours .noon {
+  position: absolute;
+  right: 6px;
+  transform: translateY(-50%);
+  font-size: 10px;
+  background: var(--band);
+  color: var(--sage);
+}
+.slotTimes {
+  font-size: 10px;
+  color: var(--green);
+}
+@container (height < 21px) {
+  .block b {
+    font-size: 10px;
+    line-height: 11px;
+  }
+}
